@@ -1,0 +1,50 @@
+This file provides a sample transcript of how a user interacts with the bot, which is great for demonstrating its capabilities.
+
+```text
+=========================================
+FLIGHT CHATBOT - DEMO INTERACTION LOG
+=========================================
+
+Bot: Hi! Type 'hi' to start.
+You: hi
+Bot: Hey! Type 'book flight', 'ticket enquiry', or 'help'
+
+You: book flight
+Bot: Enter route like: 
+	delhi to mumbai
+	mumbai to delhi
+	goa to mumbai
+	mumbai to goa
+	kolkata to goa
+	kolkata to delhi
+	bangalore to delhi
+	delhi to bangalore
+	bangalore to goa
+	bangalore to kota
+	darjeeling to mumbai
+	siliguri to goa
+
+You: delhi to mumbai
+Bot: Choose airline: air india, indigo, vistara, spicejet
+
+You: indigo
+Bot: Choose class: economy or business_class
+
+You: economy
+Bot: Price: ₹6240
+
+You: ticket enquiry
+Bot: Enter your query:
+1. How to check flight/PNR status?
+2. Direct or stopover?
+3. Meaning of RQ, OK, SA
+
+You: pnr status
+Bot: You can check PNR on airline websites or apps like Goibibo.
+
+You: documents
+Bot: Domestic: Aadhaar/PAN | International: Passport, Visa
+
+You: bye
+Bot: Goodbye! Have a nice day ☺️
+=========================================

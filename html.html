@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Chatbot</title>
+    <link rel="stylesheet" href="/static/css.css">
+</head>
+
+<body>
+
+    <section class="nav">
+        <table>
+            <tr>
+                <td>img</td>
+                <td>Website</td>
+                <td><a href="#">Home</a></td>
+                <td><a href="#">About us</a></td>
+                <td><a href="#">Login</a></td>
+            </tr>
+        </table>
+    </section>
+
+    <section class="graph">
+        <img src="https://designmodo.com/wp-content/uploads/2015/06/3-Dashboard-by-Sathish-kumar.jpg"
+             style="width:100%; height:100%;">
+    </section>
+
+    
+    <section class="chatbox">
+
+        <div class="chat-header">Chatbot</div>
+
+        <div class="chat-body" id="chatBody">
+            <p><b>Bot:</b> Hi! Type 'hi' to start.</p>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="userInput" placeholder="Type a message..." onkeydown="if(event.key=='Enter') sendMessage()">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+    </section>
+
+    <script>
+function sendMessage(){
+    let input = document.getElementById("userInput");
+    let message = input.value;
+
+    if(message.trim() === "") return;
+
+    let chatBody = document.getElementById("chatBody");
+
+    // show user message
+    chatBody.innerHTML += `<p><b>You:</b> ${message}</p>`;
+
+    input.value = "";
+
+    // 🔥 CONNECT TO FLASK BACKEND
+    fetch('/chat', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({message: message})
+    })
+    .then(response => response.json())
+    .then(data => {
+        chatBody.innerHTML += `<p><b>Bot:</b> ${data.reply}</p>`;
+        chatBody.scrollTop = chatBody.scrollHeight;
+    })
+    .catch(error => {
+        chatBody.innerHTML += `<p><b>Bot:</b> Error connecting to server</p>`;
+    });
+}
+</script>
+
+</body>
+</html>
